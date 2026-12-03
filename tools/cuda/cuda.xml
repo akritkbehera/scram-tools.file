@@ -12,7 +12,9 @@
   <flags REM_CUDA_HOST_CXXFLAGS="-std=%"/>
   <flags REM_CUDA_HOST_CXXFLAGS="%potentially-evaluated-expression"/>
   <flags CUDA_HOST_CXXFLAGS="@CUDA_HOST_CXXFLAGS@"/>
+#if @CUDA_HOST_MICROARCH_FLAGS@
   <flags REM_CUDA_HOST_CXXFLAGS="-march=%"/>
   <flags CUDA_HOST_CXXFLAGS="-march=@CUDA_HOST_MIN_MICROARCH_NAME@"/>
+#endif
   <lib name="cudadevrt" type="cuda"/>
 </tool>
